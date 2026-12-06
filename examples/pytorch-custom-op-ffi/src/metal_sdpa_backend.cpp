@@ -2613,7 +2613,10 @@ public:
         q_b, k_b, v_b, out_b, lse_b,
         batch, seq_q, seq_kv, heads, dim,
         sm_scale, is_causal,
-        input_precision, input_precision,
+        // Intermediates (L, D, P, dS) stay FP32 whatever the inputs: the low-
+        // precision set stores L as FP16, which loses the log-sum-exp of
+        // rows with large scores and turns their gradients into NaN.
+        input_precision, MFA_PRECISION_FP32,
         false, false, false, false);
 
     mfa_destroy_buffer(q_b);
@@ -2714,7 +2717,10 @@ public:
         dq_b, dk_b, dv_b, d_b,
         batch, seq_q, seq_kv, heads, dim,
         sm_scale, is_causal,
-        input_precision, input_precision,
+        // Intermediates (L, D, P, dS) stay FP32 whatever the inputs: the low-
+        // precision set stores L as FP16, which loses the log-sum-exp of
+        // rows with large scores and turns their gradients into NaN.
+        input_precision, MFA_PRECISION_FP32,
         false, false, false, false);
 
     mfa_destroy_buffer(dout_b);
@@ -2855,7 +2861,10 @@ public:
         q_b, k_b, v_b, out_b, lse_b,
         batch, seq_q, seq_kv, heads, dim,
         sm_scale, is_causal,
-        input_precision, input_precision,
+        // Intermediates (L, D, P, dS) stay FP32 whatever the inputs: the low-
+        // precision set stores L as FP16, which loses the log-sum-exp of
+        // rows with large scores and turns their gradients into NaN.
+        input_precision, MFA_PRECISION_FP32,
         false, false, false, false);
 
     mfa_destroy_buffer(q_b);
@@ -2958,7 +2967,10 @@ public:
         dq_b, dk_b, dv_b, d_b,
         batch, seq_q, seq_kv, heads, dim,
         sm_scale, is_causal,
-        input_precision, input_precision,
+        // Intermediates (L, D, P, dS) stay FP32 whatever the inputs: the low-
+        // precision set stores L as FP16, which loses the log-sum-exp of
+        // rows with large scores and turns their gradients into NaN.
+        input_precision, MFA_PRECISION_FP32,
         false, false, false, false);
 
     mfa_destroy_buffer(dout_b);
